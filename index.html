@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BASSLINE — Electronic Music Label</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0a0a;
+    color: #e8e8e0;
+    font-family: 'Space Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 3rem;
+    border-bottom: 1px solid #222;
+    position: sticky;
+    top: 0;
+    background: rgba(10,10,10,0.95);
+    z-index: 100;
+    backdrop-filter: blur(8px);
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 4px;
+    color: #ff3c00;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: #888;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: #ff3c00; }
+
+  .hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    padding: 0 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 80% 50%, #1a0800 0%, #0a0a0a 60%);
+  }
+
+  .waveform {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.15;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+  }
+
+  .hero-tag {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #ff3c00;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 12vw, 10rem);
+    line-height: 0.9;
+    color: #e8e8e0;
+    margin-bottom: 2rem;
+    letter-spacing: 2px;
+  }
+
+  .hero-title span { color: #ff3c00; }
+
+  .hero-sub {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.8;
+    max-width: 400px;
+    margin-bottom: 3rem;
+  }
+
+  .btn-group { display: flex; gap: 1rem; align-items: center; }
+
+  .btn-primary {
+    background: #ff3c00;
+    color: #0a0a0a;
+    border: none;
+    padding: 14px 32px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .btn-primary:hover { background: #ff5a1f; }
+  .btn-primary:active { transform: scale(0.98); }
+
+  .btn-ghost {
+    background: transparent;
+    color: #888;
+    border: 1px solid #333;
+    padding: 14px 32px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-ghost:hover { border-color: #666; color: #e8e8e0; }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid #1a1a1a;
+    border-bottom: 1px solid #1a1a1a;
+  }
+
+  .stat {
+    padding: 2.5rem 3rem;
+    border-right: 1px solid #1a1a1a;
+  }
+
+  .stat:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    color: #e8e8e0;
+    line-height: 1;
+    letter-spacing: 2px;
+  }
+
+  .stat-num span { color: #ff3c00; }
+
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #444;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+  }
+
+  .releases { padding: 5rem 3rem; }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    letter-spacing: 3px;
+    color: #e8e8e0;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: #1a1a1a;
+  }
+
+  .tracks {
+    display: grid;
+    gap: 1px;
+    background: #111;
+  }
+
+  .track {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.2rem 1.5rem;
+    background: #0a0a0a;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .track:hover { background: #111; }
+
+  .track-num {
+    font-size: 11px;
+    color: #333;
+    min-width: 24px;
+    letter-spacing: 1px;
+  }
+
+  .track:hover .track-num { display: none; }
+
+  .play-btn {
+    display: none;
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    align-items: center;
+    justify-content: center;
+    color: #ff3c00;
+    font-size: 12px;
+  }
+
+  .track:hover .play-btn { display: flex; }
+
+  .track-colors { width: 40px; height: 40px; flex-shrink: 0; }
+
+  .track-info { flex: 1; }
+
+  .track-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #e8e8e0;
+    margin-bottom: 3px;
+  }
+
+  .track-artist { font-size: 11px; color: #444; letter-spacing: 1px; }
+  .track-bpm { font-size: 11px; color: #333; letter-spacing: 2px; }
+
+  .track-duration {
+    font-size: 11px;
+    color: #444;
+    letter-spacing: 1px;
+    min-width: 40px;
+    text-align: right;
+  }
+
+  .bar {
+    width: 3px;
+    height: 16px;
+    background: #ff3c00;
+    animation: pulse 0.8s ease-in-out infinite alternate;
+  }
+
+  .bar:nth-child(2) { animation-delay: 0.2s; height: 10px; }
+  .bar:nth-child(3) { animation-delay: 0.4s; height: 20px; }
+  .bar:nth-child(4) { animation-delay: 0.1s; height: 8px; }
+  .bar:nth-child(5) { animation-delay: 0.3s; height: 14px; }
+
+  @keyframes pulse {
+    from { transform: scaleY(0.4); }
+    to { transform: scaleY(1); }
+  }
+
+  .playing-indicator {
+    display: none;
+    gap: 3px;
+    align-items: flex-end;
+    height: 20px;
+  }
+
+  .track.active .playing-indicator { display: flex; }
+  .track.active .track-num { display: none; }
+  .track.active .play-btn { display: none; }
+  .track.active .track-name { color: #ff3c00; }
+
+  .shows {
+    padding: 5rem 3rem;
+    background: #050505;
+    border-top: 1px solid #111;
+  }
+
+  .show-list { display: grid; gap: 1px; background: #111; }
+
+  .show {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.5rem 1.5rem;
+    background: #050505;
+    transition: background 0.15s;
+    cursor: pointer;
+  }
+
+  .show:hover { background: #0f0f0f; }
+
+  .show-date { min-width: 80px; }
+
+  .show-month {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #ff3c00;
+    text-transform: uppercase;
+  }
+
+  .show-day {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    line-height: 1;
+    color: #e8e8e0;
+    letter-spacing: 2px;
+  }
+
+  .show-info { flex: 1; }
+
+  .show-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #e8e8e0;
+    margin-bottom: 4px;
+  }
+
+  .show-venue { font-size: 11px; color: #444; letter-spacing: 1px; }
+  .show-location { font-size: 11px; color: #333; letter-spacing: 2px; }
+
+  .ticket-btn {
+    background: transparent;
+    border: 1px solid #333;
+    color: #666;
+    padding: 8px 20px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .ticket-btn:hover { border-color: #ff3c00; color: #ff3c00; }
+
+  footer {
+    padding: 3rem;
+    border-top: 1px solid #111;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 4px;
+    color: #333;
+  }
+
+  .footer-copy { font-size: 10px; color: #333; letter-spacing: 2px; }
+
+  .social-links { display: flex; gap: 1.5rem; }
+
+  .social-links a {
+    color: #333;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .social-links a:hover { color: #ff3c00; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">BASSLINE</div>
+  <ul class="nav-links">
+    <li><a href="#">Releases</a></li>
+    <li><a href="#">Shows</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <svg class="waveform" width="500" height="400" viewBox="0 0 500 400">
+    <g stroke="#ff3c00" stroke-width="1.5" fill="none" opacity="0.8">
+      <path d="M0 200 Q25 100 50 200 Q75 300 100 200 Q125 50 150 200 Q175 350 200 200 Q225 80 250 200 Q275 320 300 200 Q325 60 350 200 Q375 340 400 200 Q425 90 450 200 Q475 310 500 200" />
+      <path d="M0 200 Q25 150 50 200 Q75 250 100 200 Q125 130 150 200 Q175 270 200 200 Q225 140 250 200 Q275 260 300 200 Q325 130 350 200 Q375 270 400 200 Q425 145 450 200 Q475 255 500 200" opacity="0.4"/>
+    </g>
+  </svg>
+  <div class="hero-content">
+    <p class="hero-tag">// Electronic Music Label</p>
+    <h1 class="hero-title">FEEL<br>THE<br><span>BASS</span></h1>
+    <p class="hero-sub">Underground elektronik müzik için bir alan. Derin bas frekansları, techno, ve deneysel sesler.</p>
+    <div class="btn-group">
+      <button class="btn-primary">Son Çıkanlar</button>
+      <button class="btn-ghost">Turne Tarihleri</button>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">87<span>+</span></div>
+    <div class="stat-label">Yayınlanan Parça</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">24<span>K</span></div>
+    <div class="stat-label">Aylık Dinleyici</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">12<span>+</span></div>
+    <div class="stat-label">Canlı Gösteri</div>
+  </div>
+</div>
+
+<section class="releases">
+  <div class="section-header">
+    <h2 class="section-title">Son Çıkanlar</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="tracks">
+    <div class="track" onclick="playTrack(this)">
+      <div class="track-num">01</div>
+      <div class="playing-indicator">
+        <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+      </div>
+      <div class="play-btn">&#9654;</div>
+      <svg class="track-colors" viewBox="0 0 40 40"><rect width="40" height="40" fill="#1a0800"/><circle cx="20" cy="20" r="8" fill="#ff3c00" opacity="0.4"/><circle cx="20" cy="20" r="4" fill="#ff3c00"/></svg>
+      <div class="track-info">
+        <div class="track-name">Karanlık Pist</div>
+        <div class="track-artist">BASSLINE / 2024</div>
+      </div>
+      <div class="track-bpm">138 BPM</div>
+      <div class="track-duration">6:42</div>
+    </div>
+    <div class="track" onclick="playTrack(this)">
+      <div class="track-num">02</div>
+      <div class="playing-indicator">
+        <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+      </div>
+      <div class="play-btn">&#9654;</div>
+      <svg class="track-colors" viewBox="0 0 40 40"><rect width="40" height="40" fill="#000d1a"/><rect x="10" y="10" width="20" height="20" fill="#0066cc" opacity="0.3" transform="rotate(45 20 20)"/><rect x="15" y="15" width="10" height="10" fill="#0066cc" transform="rotate(45 20 20)"/></svg>
+      <div class="track-info">
+        <div class="track-name">Derin Su</div>
+        <div class="track-artist">BASSLINE / 2024</div>
+      </div>
+      <div class="track-bpm">142 BPM</div>
+      <div class="track-duration">7:18</div>
+    </div>
+    <div class="track" onclick="playTrack(this)">
+      <div class="track-num">03</div>
+      <div class="playing-indicator">
+        <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+      </div>
+      <div class="play-btn">&#9654;</div>
+      <svg class="track-colors" viewBox="0 0 40 40"><rect width="40" height="40" fill="#0d0014"/><polygon points="20,5 35,32 5,32" fill="#7700cc" opacity="0.3"/><polygon points="20,12 28,28 12,28" fill="#7700cc"/></svg>
+      <div class="track-info">
+        <div class="track-name">Gece Yarısı</div>
+        <div class="track-artist">BASSLINE / 2023</div>
+      </div>
+      <div class="track-bpm">135 BPM</div>
+      <div class="track-duration">5:55</div>
+    </div>
+    <div class="track" onclick="playTrack(this)">
+      <div class="track-num">04</div>
+      <div class="playing-indicator">
+        <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+      </div>
+      <div class="play-btn">&#9654;</div>
+      <svg class="track-colors" viewBox="0 0 40 40"><rect width="40" height="40" fill="#001a00"/><line x1="5" y1="20" x2="35" y2="20" stroke="#00aa44" stroke-width="1"/><line x1="20" y1="5" x2="20" y2="35" stroke="#00aa44" stroke-width="1"/><circle cx="20" cy="20" r="6" fill="none" stroke="#00aa44" stroke-width="1.5"/></svg>
+      <div class="track-info">
+        <div class="track-name">Sistem Çöküşü</div>
+        <div class="track-artist">BASSLINE / 2023</div>
+      </div>
+      <div class="track-bpm">140 BPM</div>
+      <div class="track-duration">8:03</div>
+    </div>
+  </div>
+</section>
+
+<section class="shows">
+  <div class="section-header">
+    <h2 class="section-title">Yaklaşan Gösteriler</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="show-list">
+    <div class="show">
+      <div class="show-date">
+        <div class="show-month">May</div>
+        <div class="show-day">03</div>
+      </div>
+      <div class="show-info">
+        <div class="show-name">BASSLINE LIVE — İstanbul</div>
+        <div class="show-venue">Arkaoda / Kadıköy</div>
+      </div>
+      <div class="show-location">İSTANBUL, TR</div>
+      <button class="ticket-btn">Bilet Al</button>
+    </div>
+    <div class="show">
+      <div class="show-date">
+        <div class="show-month">May</div>
+        <div class="show-day">17</div>
+      </div>
+      <div class="show-info">
+        <div class="show-name">Underground Sessions</div>
+        <div class="show-venue">Berghain Kantine</div>
+      </div>
+      <div class="show-location">BERLİN, DE</div>
+      <button class="ticket-btn">Bilet Al</button>
+    </div>
+    <div class="show">
+      <div class="show-date">
+        <div class="show-month">Haz</div>
+        <div class="show-day">08</div>
+      </div>
+      <div class="show-info">
+        <div class="show-name">Boiler Room Ankara</div>
+        <div class="show-venue">Venue TBA</div>
+      </div>
+      <div class="show-location">ANKARA, TR</div>
+      <button class="ticket-btn">Bilet Al</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">BASSLINE</div>
+  <div class="social-links">
+    <a href="#">Soundcloud</a>
+    <a href="#">Bandcamp</a>
+    <a href="#">Instagram</a>
+    <a href="#">Resident Advisor</a>
+  </div>
+  <div class="footer-copy">© 2026 BASSLINE RECORDS</div>
+</footer>
+
+<script>
+  function playTrack(el) {
+    document.querySelectorAll('.track').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
